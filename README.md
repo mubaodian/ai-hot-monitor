@@ -52,7 +52,7 @@
 - **Bing 搜索** - 网页搜索结果抓取
 - **百度搜索** - 百度搜索结果抓取
 - **微博热搜** - 微博热搜话题抓取
-- **Twitter/X** - 通过 twitterapi.io 获取推文
+- **Twitter/X** - 可用 Sorsa 或原有 TwitterAPI.io 配置读取推文和趋势
 - **通用网页** - 支持自定义网页抓取
 
 ## 🚀 快速开始
@@ -93,8 +93,11 @@ EMAIL_FROM=your_email@gmail.com
 EMAIL_TO=recipient@example.com
 
 # Twitter API (可选)
-TWITTERAPI_IO_KEY=your_twitter_api_key
+# HOT_MONITOR_SORSA_KEY=your_sorsa_key
+# TWITTERAPI_IO_KEY=your_twitter_api_key
 ```
+
+启用 Twitter 数据源后，服务端优先使用 `HOT_MONITOR_SORSA_KEY`。搜索会发送拼接后的查询词，趋势会发送地区 WOEID。每次读取只请求第一页，可能产生费用。趋势排名取返回顺序，条数按 `count` 截取。请将 Sorsa 密钥单独写入服务端环境变量，不要填入网页的 TwitterAPI.io 密钥栏。
 
 ### 运行
 
